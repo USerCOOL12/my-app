@@ -89,7 +89,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: 'My app is lagging or crashing. How do I fix it?',
-        a: 'Force-close and reopen the app. If the issue persists, clear the app cache (Android: Settings → Apps → Kasi Delivery → Clear Cache). Make sure you\'re on the latest version.',
+        a: 'Force-close and reopen the app. If the issue persists, clear the app cache (Android: Settings → Apps → Dliva → Clear Cache). Make sure you\'re on the latest version.',
       },
       {
         q: 'How do I go online or offline?',

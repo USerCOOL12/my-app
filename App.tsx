@@ -6,19 +6,49 @@ import { DriverApp } from '@/views/DriverApp';
 import { AdminDashboard } from '@/views/AdminDashboard';
 import { StoreDashboard } from '@/views/store/StoreDashboard';
 import { AuthView } from '@/views/AuthView';
-import { Loader2, MapPin, ShoppingBag, Car, Store, Settings } from 'lucide-react';
+import { ShoppingBag, Car, Store, Settings } from 'lucide-react';
 import './App.css';
 
 // 🛑 YOUR ADMIN EMAIL FOR GOD MODE 🛑
 const ADMIN_EMAIL = 'mfanampe@gmail.com';
+
+// ─── DLIVA LOGO COMPONENT ─────────────────────────────────────────────────────
+function DlivaLogo({ size = 'md', showWordmark = true }: { size?: 'sm' | 'md' | 'lg'; showWordmark?: boolean }) {
+  const sizes = {
+    sm: { mark: 30, icon: 16, text: 18 },
+    md: { mark: 52, icon: 28, text: 22 },
+    lg: { mark: 64, icon: 34, text: 26 },
+  };
+  const s = sizes[size];
+  return (
+    <div className="flex items-center gap-2">
+      <div
+        style={{ width: s.mark, height: s.mark, borderRadius: 10, background: '#E8521A' }}
+        className="flex items-center justify-center flex-shrink-0"
+      >
+        <svg width={s.icon} height={s.icon} viewBox="0 0 20 20" fill="none">
+          <path d="M5 15 L10 5 L15 15" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="10" cy="15" r="1.5" fill="white" />
+        </svg>
+      </div>
+      {showWordmark && (
+        <span style={{ fontSize: s.text, letterSpacing: '-0.03em', color: '#1C1917', fontWeight: 500 }}>
+          dliva
+        </span>
+      )}
+    </div>
+  );
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 function RoleSelection({ onSelect }: { onSelect: (role: 'client' | 'driver' | 'admin' | 'store') => void }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 flex items-center justify-center p-4 font-sans">
       <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2.5rem] shadow-2xl p-8 max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-indigo-500/50">
-            <Settings className="w-10 h-10 text-white" />
+          {/* ✅ Dliva logo replaces the old Settings icon */}
+          <div className="flex justify-center mb-4">
+            <DlivaLogo size="lg" showWordmark={false} />
           </div>
           <h1 className="text-3xl font-black text-white tracking-tight">Admin God Mode</h1>
           <p className="text-indigo-200 mt-2 font-medium">Which environment are you testing?</p>
@@ -55,25 +85,27 @@ function AppContent() {
   
   // Only the Admin uses local storage to remember which mode they selected
   const [adminSelectedRole, setAdminSelectedRole] = useState<'client' | 'driver' | 'admin' | 'store' | null>(
-    () => localStorage.getItem('kasi-role') as any
+    () => localStorage.getItem('dliva-role') as any
   );
 
   const handleAdminRoleSelect = (role: 'client' | 'driver' | 'admin' | 'store') => {
-    localStorage.setItem('kasi-role', role);
+    localStorage.setItem('dliva-role', role);
     setAdminSelectedRole(role);
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('kasi-role');
+    localStorage.removeItem('dliva-role');
     setAdminSelectedRole(null);
   };
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-orange-600 mx-auto mb-4" />
-          <p className="text-slate-500 font-medium tracking-widest uppercase text-sm">Loading Kasi Delivery...</p>
+      // ✅ Dliva loading screen replaces old spinner + "Loading Dliva..."
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#FDFAF6' }}>
+        <div className="text-center flex flex-col items-center gap-4">
+          <DlivaLogo size="lg" showWordmark={false} />
+          <span style={{ fontSize: 26, letterSpacing: '-0.03em', color: '#1C1917', fontWeight: 500 }}>dliva</span>
+          <p style={{ color: '#78716C', fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Loading...</p>
         </div>
       </div>
     );

@@ -304,7 +304,7 @@ export function ProfileView({ onLogout }: ProfileViewProps) {
             </Button>
 
             <p className="text-center text-xs font-medium text-slate-400 pb-4">
-              Kasi Delivery • v2.0.0
+              Dliva • v2.0.0
             </p>
           </div>
         )}

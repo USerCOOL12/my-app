@@ -18,7 +18,6 @@ import {
   ClipboardList, 
   User, 
   LogOut,
-  MapPin,
   Search,
   Bell
 } from 'lucide-react';
@@ -36,6 +35,22 @@ type ClientView =
   | 'orders' 
   | 'order-tracking' 
   | 'profile';
+
+// ─── DLIVA LOGO ───────────────────────────────────────────────────────────────
+function DlivaLogo() {
+  return (
+    <div className="flex items-center gap-2">
+      <div style={{ width: 32, height: 32, borderRadius: 8, background: '#E8521A' }} className="flex items-center justify-center flex-shrink-0">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+          <path d="M5 15 L10 5 L15 15" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="10" cy="15" r="1.5" fill="white" />
+        </svg>
+      </div>
+      <span style={{ fontSize: 18, letterSpacing: '-0.03em', color: '#1C1917', fontWeight: 500 }}>dliva</span>
+    </div>
+  );
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 export function ClientApp({ onLogout }: ClientAppProps) {
   const [currentView, setCurrentView] = useState<ClientView>('home');
@@ -97,7 +112,6 @@ export function ClientApp({ onLogout }: ClientAppProps) {
           <StoreDetailView 
             storeId={selectedStoreId}
             onBack={navigateBack}
-            // THIS IS THE MAGIC LINE WE ADDED! 
             onViewCart={() => setCurrentView('cart')}
           />
         ) : null;
@@ -149,15 +163,8 @@ export function ClientApp({ onLogout }: ClientAppProps) {
       {!hideBottomNav && (
         <header className="bg-white shadow-sm sticky top-0 z-50">
           <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-                <MapPin className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <h1 className="font-bold text-gray-900">Kasi Delivery</h1>
-                <p className="text-xs text-gray-500">Delivering to your door</p>
-              </div>
-            </div>
+            {/* ✅ Dliva logo replaces old MapPin icon + "Kasi Delivery" text */}
+            <DlivaLogo />
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => setCurrentView('cart')}

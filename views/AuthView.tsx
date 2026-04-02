@@ -84,13 +84,17 @@ export function AuthView({ defaultRole = 'client' }: AuthViewProps) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-500 via-orange-400 to-yellow-400 flex items-center justify-center p-4 font-sans">
       <div className="w-full max-w-md">
-        {/* Logo */}
+        
+        {/* 🚀 UPDATED LOGO SECTION */}
         <div className="text-center mb-8">
-          <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <MapPin className="w-10 h-10 text-orange-600" />
+          <div className="w-20 h-20 bg-[#E8521A] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl border-[3px] border-white/20">
+            <svg width="44" height="44" viewBox="0 0 20 20" fill="none">
+              <path d="M5 15 L10 5 L15 15" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+              <circle cx="10" cy="15" r="1.5" fill="white"/>
+            </svg>
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-white">Kasi Delivery</h1>
-          <p className="text-orange-100 mt-2 font-medium">Your local delivery partner</p>
+          <h1 className="text-4xl font-medium text-white tracking-tight" style={{ letterSpacing: '-0.03em' }}>dliva</h1>
+          <p className="text-orange-100 mt-1 font-medium">Fast. Local. Dliva.</p>
         </div>
 
         {/* Auth Card */}
@@ -176,7 +180,7 @@ export function AuthView({ defaultRole = 'client' }: AuthViewProps) {
             <TabsContent value="register" className="mt-0">
               <CardHeader className="space-y-1 pb-4">
                 <CardTitle className="text-2xl font-black">Create account</CardTitle>
-                <CardDescription>Join Kasi Delivery today</CardDescription>
+                <CardDescription>Join Dliva today</CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleRegister} className="space-y-4">

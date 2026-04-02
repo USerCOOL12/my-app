@@ -64,7 +64,7 @@ export function Notifications({ onBack }: { onBack?: () => void }) {
     {
       id: '4',
       type: 'system',
-      title: 'Welcome to Kasi Delivery!',
+      title: 'Welcome to Dliva!',
       message: 'Your account has been successfully created. Add a payment method to speed up your first checkout.',
       isRead: true,
       createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(), // 2 days ago

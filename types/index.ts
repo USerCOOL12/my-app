@@ -1,4 +1,4 @@
-// Kasi Delivery App - Type Definitions
+// Dliva App - Type Definitions
 
 // User Roles
 export type UserRole = 'client' | 'driver' | 'admin' | 'store_owner' | 'store';

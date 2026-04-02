@@ -44,7 +44,7 @@ export function TermsAndConditions({ onBack }: { onBack?: () => void }) {
             Last Updated: {lastUpdated}
           </Badge>
           <p className="text-sm text-slate-500 font-medium">
-            Please read these terms carefully. By using the Kasi Delivery Customer App, you agree to the following conditions.
+            Please read these terms carefully. By using the Dliva Customer App, you agree to the following conditions.
           </p>
         </div>
 
@@ -53,13 +53,13 @@ export function TermsAndConditions({ onBack }: { onBack?: () => void }) {
           
           <SectionCard icon={ShoppingBag} title="1. Placing Orders" color="text-emerald-600" bgColor="bg-emerald-100">
             <p>
-              When you place an order through Kasi Delivery, you enter into a direct agreement with the restaurant. Once an order is accepted by the restaurant and they begin preparing it, it <strong>cannot be cancelled</strong>.
+              When you place an order through Dliva, you enter into a direct agreement with the restaurant. Once an order is accepted by the restaurant and they begin preparing it, it <strong>cannot be cancelled</strong>.
             </p>
           </SectionCard>
 
           <SectionCard icon={Clock} title="2. Delivery Times" color="text-blue-600" bgColor="bg-blue-100">
             <p>
-              Estimated delivery times are exactly that—estimates. Delivery times may be affected by traffic, weather conditions, or restaurant preparation delays. Kasi Delivery and its drivers will make every reasonable effort to deliver your food within the estimated window.
+              Estimated delivery times are exactly that—estimates. Delivery times may be affected by traffic, weather conditions, or restaurant preparation delays. Dliva and its drivers will make every reasonable effort to deliver your food within the estimated window.
             </p>
           </SectionCard>
 
@@ -68,7 +68,7 @@ export function TermsAndConditions({ onBack }: { onBack?: () => void }) {
               All prices shown include VAT. If you select "Cash on Delivery," you must provide the exact amount to the driver. 
             </p>
             <p className="mt-2">
-              Refunds are issued at the sole discretion of Kasi Delivery. If an item is missing or severely damaged, you must report it within 2 hours of delivery via the Help & Support center, including photographic evidence.
+              Refunds are issued at the sole discretion of Dliva. If an item is missing or severely damaged, you must report it within 2 hours of delivery via the Help & Support center, including photographic evidence.
             </p>
           </SectionCard>
 

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'; // 🚀 ADDED useEffect
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/lib/supabase'; // 🚀 ADDED SUPABASE IMPORT
+import { supabase } from '@/lib/supabase';
 import { DriverDashboard } from '@/components/driver/DriverDashboard';
 import { DriverIncomingOrders } from '@/components/driver/AvailableOrders'; 
 import { MyDeliveries } from '@/components/driver/MyDeliveries';
@@ -12,7 +12,6 @@ import {
   ClipboardList, 
   DollarSign, 
   User, 
-  MapPin,
   Power
 } from 'lucide-react';
 
@@ -22,13 +21,31 @@ interface DriverAppProps {
 
 type DriverView = 'dashboard' | 'available' | 'deliveries' | 'earnings' | 'profile';
 
+// ─── DLIVA LOGO ───────────────────────────────────────────────────────────────
+function DlivaLogo() {
+  return (
+    <div className="flex items-center gap-3">
+      <div style={{ width: 40, height: 40, borderRadius: 10, background: '#E8521A' }} className="flex items-center justify-center flex-shrink-0">
+        <svg width="21" height="21" viewBox="0 0 20 20" fill="none">
+          <path d="M5 15 L10 5 L15 15" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="10" cy="15" r="1.5" fill="white" />
+        </svg>
+      </div>
+      <div>
+        <span style={{ fontSize: 18, letterSpacing: '-0.03em', color: '#ffffff', fontWeight: 500, display: 'block', lineHeight: 1 }}>dliva</span>
+        <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider mt-0.5">Driver Portal</p>
+      </div>
+    </div>
+  );
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
 export function DriverApp({ onLogout }: DriverAppProps) {
   const [currentView, setCurrentView] = useState<DriverView>('dashboard');
   const { profile, updateProfile, signOut } = useAuth();
 
   // ─── 🚀 LIVE GPS TRACKER ──────────────────────────────────────────────────
   useEffect(() => {
-    // Only track if the driver is online and we have their profile ID
     if (!profile?.id || !profile?.is_online) return;
 
     console.log("Starting Live GPS Tracking...");
@@ -38,7 +55,6 @@ export function DriverApp({ onLogout }: DriverAppProps) {
         const { latitude, longitude } = position.coords;
         console.log(`Sending new GPS: ${latitude}, ${longitude}`);
 
-        // Silently update ANY active order this driver currently has in the background
         await supabase
           .from('orders')
           .update({
@@ -52,13 +68,12 @@ export function DriverApp({ onLogout }: DriverAppProps) {
         console.error("GPS Tracking Error:", error);
       },
       { 
-        enableHighAccuracy: true, // Forces real GPS, not just cell towers
+        enableHighAccuracy: true,
         maximumAge: 0, 
         timeout: 5000 
       }
     );
 
-    // Clean up the tracker if the component unmounts or driver goes offline
     return () => {
       navigator.geolocation.clearWatch(watchId);
       console.log("Stopped Live GPS Tracking.");
@@ -67,7 +82,6 @@ export function DriverApp({ onLogout }: DriverAppProps) {
   // ──────────────────────────────────────────────────────────────────────────
 
   const handleLogout = async () => {
-    // Set driver offline before logging out
     if (profile?.id) {
       await updateProfile({ is_online: false });
     }
@@ -81,27 +95,18 @@ export function DriverApp({ onLogout }: DriverAppProps) {
   const toggleOnlineStatus = async () => {
     if (!profile?.id) return;
 
-    // 1. Is the driver trying to go ONLINE? (We don't care if they are just trying to go offline)
     if (!profile.is_online) {
       
-      // 2. Are they the Admin? (God Mode Bypass)
       const isAdmin = profile?.email === ADMIN_EMAIL;
-      
-      // 3. Are their documents approved? 
-      // (Using 'any' here just in case your TypeScript types don't have this column yet)
       const isApproved = (profile as any)?.verification_status === 'approved';
 
-      // 4. If they are NOT the admin, and NOT approved, BLOCK THEM!
       if (!isAdmin && !isApproved) {
         alert("Action Required: Your documents are missing or pending approval. Please upload them in the Compliance tab to go online.");
-        
-        // Automatically switch their screen to the profile/compliance tab!
         setCurrentView('profile'); 
-        return; // This completely stops the function so they stay offline
+        return;
       }
     }
 
-    // If they passed the checks (or are just going offline), update the database!
     await updateProfile({ is_online: !profile.is_online });
   };
 
@@ -110,7 +115,6 @@ export function DriverApp({ onLogout }: DriverAppProps) {
       case 'dashboard':
         return <DriverDashboard onNavigate={(view) => setCurrentView(view as DriverView)} />;
       case 'available':
-        // Now calling the correct function name that's exported from AvailableOrders.tsx
         return <DriverIncomingOrders onOrderAccepted={() => setCurrentView('deliveries')} />;
       case 'deliveries':
         return <MyDeliveries />;
@@ -138,15 +142,8 @@ export function DriverApp({ onLogout }: DriverAppProps) {
       {/* ── Premium Glass Header ───────────────────────────────────────────── */}
       <header className="bg-slate-900/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-white/5">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center shadow-md shadow-emerald-500/20">
-              <MapPin className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h1 className="font-black text-white tracking-tight text-lg leading-none">Driver Portal</h1>
-              <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider mt-0.5">Kasi Delivery</p>
-            </div>
-          </div>
+          {/* ✅ Dliva logo replaces old MapPin icon */}
+          <DlivaLogo />
           
           {/* Online Toggle */}
           <button
@@ -192,7 +189,6 @@ export function DriverApp({ onLogout }: DriverAppProps) {
                   {item.label}
                 </span>
 
-                {/* Optional notification badge for new requests */}
                 {item.id === 'available' && !item.isActive && profile?.is_online && (
                   <div className="absolute top-2 right-3 w-2 h-2 rounded-full bg-orange-500 animate-pulse border border-slate-900"></div>
                 )}

@@ -373,7 +373,7 @@ export function DriverProfile({ onLogout }: DriverProfileProps) {
             </Button>
 
             <p className="text-center text-xs font-medium text-slate-400 pb-4">
-              Kasi Delivery Driver • v2.0.0
+              Dliva Driver • v2.0.0
             </p>
           </div>
         )}

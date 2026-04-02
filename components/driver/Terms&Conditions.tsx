@@ -44,7 +44,7 @@ export function TermsAndConditions({ onBack }: { onBack?: () => void }) {
             Last Updated: {lastUpdated}
           </Badge>
           <p className="text-sm text-slate-500 px-4">
-            Please read these terms carefully. By using the Kasi Delivery Driver App, you agree to the following conditions.
+            Please read these terms carefully. By using the Dliva Driver App, you agree to the following conditions.
           </p>
         </div>
 
@@ -53,13 +53,13 @@ export function TermsAndConditions({ onBack }: { onBack?: () => void }) {
           
           <SectionCard icon={ShieldCheck} title="1. Independent Contractor Status" color="text-emerald-600" bgColor="bg-emerald-100">
             <p>
-              As a driver on the Kasi Delivery platform, you are an independent contractor, not an employee. You have the freedom to choose your own hours, accept or reject delivery requests, and use your own vehicle. You are solely responsible for your own taxes, fuel, and vehicle maintenance.
+              As a driver on the Dliva platform, you are an independent contractor, not an employee. You have the freedom to choose your own hours, accept or reject delivery requests, and use your own vehicle. You are solely responsible for your own taxes, fuel, and vehicle maintenance.
             </p>
           </SectionCard>
 
           <SectionCard icon={Wallet} title="2. Platform Fees & Payouts" color="text-indigo-600" bgColor="bg-indigo-100">
             <p>
-              Kasi Delivery charges a <strong>30% platform fee</strong> on all delivery fees collected from customers. You retain <strong>70% of the delivery fee</strong> plus 100% of any tips provided by the customer.
+              Dliva charges a <strong>30% platform fee</strong> on all delivery fees collected from customers. You retain <strong>70% of the delivery fee</strong> plus 100% of any tips provided by the customer.
             </p>
             <ul className="list-disc pl-5 mt-2 space-y-1 text-slate-600">
               <li>Earnings are calculated automatically.</li>

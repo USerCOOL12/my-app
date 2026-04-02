@@ -28,11 +28,10 @@ import {
   Mail,
   RefreshCw,
   Clock,
-  ShieldAlert, // <-- Added the security shield icon
-  FileCheck // 🚀 ADDED NEW ICON FOR VERIFICATION TAB
+  ShieldAlert,
+  FileCheck
 } from 'lucide-react';
 
-// 🚀 ADDED THE IMPORT FOR YOUR NEW VERIFICATION SCREEN
 import { VerificationCenter } from '../components/admin/VerificationCenter'; 
 
 // 🛑 YOUR UNIQUE ADMIN EMAIL 🛑
@@ -42,12 +41,30 @@ interface AdminDashboardProps {
   onLogout: () => void;
 }
 
-// 🚀 UPDATED ADMINVIEW TO INCLUDE 'verification'
 type AdminView = 'dashboard' | 'orders' | 'users' | 'stores' | 'drivers' | 'verification';
+
+// ─── DLIVA LOGO ───────────────────────────────────────────────────────────────
+function DlivaLogo({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div style={{ width: 36, height: 36, borderRadius: 9, background: '#E8521A' }} className="flex items-center justify-center flex-shrink-0">
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none">
+          <path d="M5 15 L10 5 L15 15" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="10" cy="15" r="1.5" fill="white" />
+        </svg>
+      </div>
+      <div>
+        <span style={{ fontSize: 17, letterSpacing: '-0.03em', color: dark ? '#ffffff' : '#1C1917', fontWeight: 500, display: 'block', lineHeight: 1 }}>dliva</span>
+        <p className="text-xs text-indigo-400 font-medium mt-0.5">God Mode Active</p>
+      </div>
+    </div>
+  );
+}
+// ─────────────────────────────────────────────────────────────────────────────
 
 export function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [currentView, setCurrentView] = useState<AdminView>('dashboard');
-  const { profile, signOut } = useAuth(); // <-- Pulled your profile to check the email
+  const { profile, signOut } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -59,7 +76,6 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
   };
 
   // ─── THE SECURITY BOUNCER ──────────────────────────────────────────────────
-  // If anyone besides you tries to open this file, they see this screen.
   if (profile?.email !== ADMIN_EMAIL) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center font-sans">
@@ -88,25 +104,18 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
       case 'users': return <UsersManagement />;
       case 'stores': return <StoresManagement />;
       case 'drivers': return <DriversManagement />;
-      case 'verification': return <VerificationCenter />; // 🚀 ADDED THIS ROUTE
+      case 'verification': return <VerificationCenter />;
       default: return <DashboardOverview />;
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans">
-      {/* Sidebar - Dark Mode Theme for Admin Feel */}
+      {/* Sidebar */}
       <aside className="w-64 bg-slate-900 text-slate-300 shadow-xl hidden md:flex flex-col">
         <div className="p-6 border-b border-slate-800 bg-slate-950">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <Activity className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="font-bold text-white tracking-wide">ADMIN HQ</h1>
-              <p className="text-xs text-indigo-400 font-medium">God Mode Active</p>
-            </div>
-          </div>
+          {/* ✅ Dliva logo replaces old Activity icon + "ADMIN HQ" text */}
+          <DlivaLogo dark />
         </div>
 
         <nav className="flex-1 p-4">
@@ -116,7 +125,6 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
             <SidebarButton icon={Users} label="User Database" isActive={currentView === 'users'} onClick={() => setCurrentView('users')} />
             <SidebarButton icon={StoreIcon} label="Store Network" isActive={currentView === 'stores'} onClick={() => setCurrentView('stores')} />
             <SidebarButton icon={MapPin} label="Driver Fleet" isActive={currentView === 'drivers'} onClick={() => setCurrentView('drivers')} />
-            {/* 🚀 ADDED THE VERIFICATION TAB TO SIDEBAR */}
             <SidebarButton icon={FileCheck} label="Verification Center" isActive={currentView === 'verification'} onClick={() => setCurrentView('verification')} />
           </div>
         </nav>
@@ -131,12 +139,8 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
       {/* Mobile Header */}
       <div className="md:hidden fixed top-0 left-0 right-0 bg-slate-900 text-white shadow-md z-50">
         <div className="flex items-center justify-between p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
-              <Activity className="w-4 h-4 text-white" />
-            </div>
-            <h1 className="font-bold tracking-widest">ADMIN HQ</h1>
-          </div>
+          {/* ✅ Dliva logo replaces old Activity icon + "ADMIN HQ" text on mobile */}
+          <DlivaLogo dark />
           <button onClick={handleLogout} className="p-2 text-rose-400 hover:bg-slate-800 rounded-lg">
             <LogOut className="w-5 h-5" />
           </button>
@@ -156,7 +160,6 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
           <MobileNavButton icon={Users} isActive={currentView === 'users'} onClick={() => setCurrentView('users')} />
           <MobileNavButton icon={StoreIcon} isActive={currentView === 'stores'} onClick={() => setCurrentView('stores')} />
           <MobileNavButton icon={MapPin} isActive={currentView === 'drivers'} onClick={() => setCurrentView('drivers')} />
-          {/* 🚀 ADDED THE VERIFICATION TAB TO MOBILE BOTTOM NAV */}
           <MobileNavButton icon={FileCheck} isActive={currentView === 'verification'} onClick={() => setCurrentView('verification')} />
         </div>
       </nav>
@@ -243,7 +246,6 @@ function DashboardOverview() {
         ))}
       </div>
 
-      {/* Live Order Feed Preview */}
       <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
         <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
         Live Action Feed
@@ -454,7 +456,7 @@ function UsersManagement() {
 }
 
 /* =========================================
-   4. STORES MANAGEMENT (Kept Forms Intact)
+   4. STORES MANAGEMENT
    ========================================= */
 function StoresManagement() {
   const [stores, setStores] = useState<Store[]>([]);
@@ -522,7 +524,6 @@ function StoresManagement() {
           <DialogTrigger asChild>
             <Button className="bg-indigo-600 hover:bg-indigo-700 shadow-md"><Plus className="w-5 h-5 mr-2"/> Onboard New Store</Button>
           </DialogTrigger>
-          {/* Add Store Dialog Content remains exactly as it was */}
           <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
             <DialogHeader><DialogTitle>Add a New Local Shop</DialogTitle></DialogHeader>
             <form onSubmit={handleAddStore} className="space-y-4 mt-4">
@@ -566,7 +567,6 @@ function StoresManagement() {
           </DialogContent>
         </Dialog>
         
-        {/* Add Product Dialog Content remains exactly as it was */}
         <Dialog open={isProductDialogOpen} onOpenChange={setIsProductDialogOpen}>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
@@ -674,7 +674,7 @@ function DriversManagement() {
             <CardContent className="p-6">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center shadow-inner">
-                  <Users className="w-8 h-8 text-slate-400" /> {/* Fixed bug here! */}
+                  <Users className="w-8 h-8 text-slate-400" />
                 </div>
                 <div>
                   <h3 className="font-bold text-xl text-slate-900">{driver.full_name || 'Driver'}</h3>
@@ -696,7 +696,7 @@ function DriversManagement() {
         ))}
         {drivers.length === 0 && !isLoading && (
           <div className="col-span-full p-12 text-center text-slate-500 bg-white rounded-xl shadow-sm">
-            <Users className="w-12 h-12 mx-auto text-slate-300 mb-4" /> {/* Fixed bug here! */}
+            <Users className="w-12 h-12 mx-auto text-slate-300 mb-4" />
             <p className="text-lg font-medium">No drivers registered yet.</p>
           </div>
         )}
